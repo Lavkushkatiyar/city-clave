@@ -1,0 +1,141 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block childpage %}
+<style>
+    .form-control {
+        background-color: red;
+    }
+
+    .bg-mycolor1 {
+        background-color: purple !important;
+        color: white;
+    }
+
+    .cntct {
+        background-color: #F8F8FF;
+        border: 2px solid #ccc; /* Large border around the contact form */
+        padding: 20px;
+        border-radius: 10px;
+    }
+
+    .txt-color1 {
+        color: purple;
+    }
+
+    .phone-icon {
+        color: black;
+        transition: color 0.3s ease;
+    }
+
+    .phone-icon:hover {
+        color: red;
+    }
+
+    .info-section {
+        border: none; /* Removes double border */
+    }
+
+    .phone-section {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .phone-number {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .card {
+        margin-bottom: 20px; /* Space between cards */
+        height: auto; /* Ensures the card height is based on content */
+    }
+
+    .card-body {
+        display: flex;
+        flex-direction: column;
+        gap: 15px; /* Space between items inside the card */
+    }
+</style>
+
+<div class="row heading text-center">
+    <div class="col-sm-6 mx-auto py-4">
+        <p class="fs-3 txt-color1"><i class="fa-solid fa-phone phone-icon"></i> Contact<b class="txt-color3"> Us</b></p>
+    </div>
+</div>
+<!-- End Heading -->
+
+<div class="row">
+    <div class="col-sm-10 mx-auto">
+        <div class="row">
+            <div class="cntct col-sm-7">
+                <h4 class="txt-color1">Fill Up Your Information</h4>
+                <form autocomplete="off" method="post">
+                    {% csrf_token %}
+                    Name <br>
+                    <input type="text" name="name" class="form-control shadow-lg mb-4 bg-body-tertiary rounded-0" style="width: 80%;" placeholder="Enter Your Name">
+                    
+                    Email <br>
+                    <input type="email" name="email" class="form-control shadow-lg mb-4 bg-body-tertiary rounded-0" style="width: 80%;" placeholder="Enter Your email">
+                    
+                    Mobile-No <br>
+                    <input type="number" name="phone" class="form-control shadow-lg mb-4 bg-body-tertiary rounded-0" style="width: 80%;" placeholder="Enter Your Phone-number">
+                    
+                    Message <br>
+                    <textarea name="textarea" rows="5" cols="40" class="form-control shadow-lg mb-4 bg-body-tertiary rounded-0" id="txt" style="width: 80%;" placeholder="Message"></textarea>
+                    
+                    <!-- Submit Button -->
+                    <input type="submit" value="Save" class="form-control fn shadow-lg mb-4 bg-body-tertiary rounded-0 w-25 bg-mycolor1"> 
+                </form>
+            </div>
+
+            <div class="col-sm-5 info-section">
+                <div class="card shadow-lg">
+                    <div class="card-body">
+                        <h4 class="txt-color1"><i class="fa-solid fa-location" style="color:red; font-size: 30px;"></i>      Office Address</h4>
+                        <p> Plot No-43, Behind H.P Petrol Pump, Tedhi Pulia Ring Rd, Sector 5, Vikas Nagar, Lucknow, Uttar Pradesh 226022.</p>
+                    </div>
+                </div>
+
+                <div class="card shadow-lg">
+                    <div class="card-body">
+                        <h4 class="txt-color1"> <i class="fa-solid fa-phone phone-icon "></i>     Call Us</h4>
+                        <div class="phone-number">
+                           
+                            <h5 style="font-weight: bold;">For Cs || IT:</h5>
+                            <span style="margin-left: 20px; font-weight: bold;">+91 698439519</span>
+                            <span style="margin-left: 20px; font-weight: bold;">+91 973824783</span>
+                            <h5 style="margin-top: 20px; margin-bottom: 20px; font-weight: bold;">Electrical and Electronics:</h5>
+                            <span style="margin-left: 20px; font-weight: bold;">+91 698439519</span>
+                            <span style="margin-left: 20px; font-weight: bold;">+91 973824783</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card shadow-lg">
+                    <div class="card-body">
+                        <h4 class="txt-color1"><i class="fa-regular fa-envelope" style="color:red; font-size: 30px;"></i>    Mail Us</h4>
+                        <div class="phone-number">
+                   
+                            <span style="margin-left: 20px; font-weight: bold;">techpilelko@gmail.com</span><br>
+                            <span style="margin-left: 20px; font-weight: bold;">hr@techpile.i</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-sm-6 mx-auto text-center py-4">
+        <p class="fs-3"> Find US On <b style="color: red;"> Google Map <i class="fa-solid fa-map-pin"></i> </b></p>
+        <p>Easily to get on Real loaction of our company</p>
+    </div>
+    <div class="col-sm-10 mx-auto">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3530.3531623198464!2d80.73390520881203!3d27.768090422714323!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399f2dc5c8cae775%3A0xe1049365f7254b7d!2sHARGAON%20TEERTH%20SHIV%20TEMPLE!5e0!3m2!1sen!2sin!4v1726582943447!5m2!1sen!2sin" class="w-100 h-100" style="border:0; min-height: 400px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+</div>
+{% endblock childpage %}

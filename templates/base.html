@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CITY SERVICEX</title>
+    <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet"/>
+    <link href="{% static 'css/all.min.css' %}" rel="stylesheet"/>
+    <style>
+      .scl{
+        transition: all ease 0.5s;
+        border-radius: 5%;
+      }
+      .scl :hover{
+        transform: scale(1.1);
+        transition: all ease 0.5s;
+        border-radius: 5%;
+      }
+      body{
+        overflow-x: hidden;
+
+      }
+      
+      .ico{
+        font-size: 40px;
+        border-radius: 50%;
+        border: 1px solid black;
+
+      }
+      .imgzoom{
+        transition: all ease 1s;
+      }
+      .imgzoom:hover{
+        transform: scale(1.1);
+        transition: all ease 1s;
+      }
+        :root
+        {
+          
+        --bgcolor1:purple;
+        --bgcolor2:white;
+        --bgcolor3:black;
+        }
+        .bg-mycolor1
+        {
+        background:var(--bgcolor1);
+        }
+        .bg-mycolor2
+        {
+        background:var(--bgcolor2);
+        }
+        .bg-mycolor3
+        {
+        background:var(--bgcolor3);
+        }
+        .txt-color1
+        {
+        color:var(--bgcolor1);
+        }
+        .txt-color2
+        {
+        color:var(--bgcolor2);
+        }
+        .txt-color3
+        {
+        color:var(--bgcolor3);
+        }
+        .txt-color4
+        {
+        color:red;
+        }
+        .t1 a
+        {
+        text-decoration:none;
+        color:white;
+        }
+        .t1
+        {
+        font-size:14px;
+        }
+        .ic
+        {
+        height:20px;
+        width:20px;
+        text-align:center;
+        line-height:20px;
+        transition:all .5s;
+        }
+        .ic:hover
+        {
+       transform: scaleX(1.2);
+        transition:all .5s;
+        color: red;
+        }
+        #menu
+        {
+        background:transparent !important;
+        }
+        #menu ul li a
+        {
+        color:white;
+        }
+        .cnt{
+          font-size: 2vh;
+
+        }
+        .carousel-item{
+          object-fit: cover;
+        }
+        .nav-item :hover{
+          color: black;
+          border-bottom: 2px solid black;
+
+        }
+        .nav-item a :hover{
+          color: white;
+          border:none;
+
+        }
+.divbtn .btn:hover{
+  background-color: purple !important;
+  
+}
+    </style>
+</head>
+<body>
+
+<div class="container-fluid"><div class="row t1 bg-mycolor3 text-light text-center py-1">
+  <div class="col-sm-3">
+      <a href="#">FAQs</a>  |
+      <a href="#">About Us</a>  |
+      <a href="#">Contact and Support</a>
+  </div>
+  <div class="col-sm-3">
+      <i class="fa-solid fa-phone ic"></i>
+      +91 098373233
+  </div>
+  <div class="col-sm-3">
+      <a href="#"><i class="fa-solid fa-envelope"></i>
+          CitySERVICE@gmail.com
+      </a>
+  </div>
+  <div class="col-sm-3">
+      <a href="https://www.instagram.com/tptlko/?hl=en"><i class="fa-brands fa-facebook ic"></i></a>
+      <a href="https://www.instagram.com/tptlko/?hl=en"><i class="fa-brands fa-twitter ic"></i></a>
+      <a href="https://www.instagram.com/tptlko/?hl=en"><i class="fa-brands fa-linkedin ic"></i></a>
+      <a href="https://www.instagram.com/tptlko/?hl=en"><i class="fa-brands fa-instagram ic"></i></a>
+      <a href="https://www.instagram.com/tptlko/?hl=en"><i class="fa-brands fa-youtube ic"></i></a>
+  </div>
+</div>
+<div class="row t2 py-2">
+  <div class="col-sm-1 fs-2 ps-5">
+      <!-- Placeholder for logo if needed -->
+  </div>
+  <div class="col-sm-5 ps-5">  
+      <img style="width: 50px; height: 50px; object-fit: cover;" src="{% static 'images/finallogo.png' %}" alt="CitySERVECX Logo">
+      <i class="fa-solid fa-city txt-color2"></i>
+      <b style="font-size:30px;">City</b><b class="txt-color1" style="font-size:30px;">SERVECX</b>
+  </div>
+  <div class="col-sm-3 text-end">
+      <span style="color: purple; font-size: 18px; font-weight: bold;">Your Trusted Service Provider</span>
+      <br><span style=" color: purple; font-size: 18px; font-weight: bold; margin-right: 80px;">Are here</span>
+
+  </div>
+  <div class="col-sm-3 text-end pe-5 pt-2 divbtn">
+      {% if request.session.email %}
+          <span style="font-weight: bold;">{{ request.session.name }}</span>
+          <img style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;" src="../{{ request.session.profile_picture }}" class="shadow-lg" alt="User Profile Picture">
+      {% endif %}
+  </div>
+</div>
+
+
+    <div class="row menu bg-mycolor1" style="min-height:40px;">
+      {% if not request.session.email %}
+      <div class="col-sm-3"></div>
+        <div class="col-sm-6">
+
+            <!-- start menu -->
+
+            <nav class="navbar navbar-expand-lg bg-body-tertiary p-0" id="menu">
+              <div class="container-fluid cnt">
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                  <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                  <ul class="navbar-nav me-auto mb-2 mb-lg-0 nv">
+                    <li class="nav-item">
+                      <a class="nav-link active" aria-current="page" href="..//">
+                        <i class="fa-solid fa-house"></i>
+                        Home
+                      </a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="../allservices">
+                        <i class="fa-solid fa-gears"></i>
+                        Book-a-Service
+                      </a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="../about">
+                        <i class="fa-solid fa-circle-info"></i>
+                        About Us
+                      </a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="../register">
+                        <i class="fa-regular fa-registered"></i>
+                        Registration
+                      </a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="../faqs">
+                        <i class="fa-solid fa-question"></i>
+                        FAQs
+                      </a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="../contact">
+                        <i class="fa-solid fa-phone"></i>
+                        Contact Us
+                      </a>
+                    </li>
+            
+                    {% if not request.session.email %}
+                    <!-- If user is not logged in -->
+                    <li class="nav-item">
+                      <a class="nav-link" href="../login">
+                        <i class="fa-solid fa-circle-user"></i>
+                        Log In
+                      </a>
+                    </li>
+                    {% else %}
+                    <!-- If user is logged in -->
+                    <li class="nav-item">
+                      <a class="nav-link" href="../bookinghistory">
+                        <i class="fa-solid fa-circle-user"></i>
+                        Booking History
+                      </a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="../userdash">
+                        <i class="fa-solid fa-circle-user"></i>
+                        Profile
+                      </a> <!-- Changed from "My Profile" to "Profile" -->
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="../logout">
+                        <i class="fa-solid fa-circle-user"></i>
+                        Log Out
+                      </a>
+                    </li>
+                    {% endif %}
+                  </ul>
+                </div>
+              </div>
+            </nav>
+            
+            <!-- end menu -->
+
+        </div>
+        <div class="col-sm-3"></div>
+      {% else %}
+        <div class="col-sm-2"></div>
+        <div class="col-sm-9">
+
+            <!-- start menu -->
+
+            <nav class="navbar navbar-expand-lg bg-body-tertiary p-0" id="menu">
+  <div class="container-fluid cnt">
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0 nv">
+        <li class="nav-item">
+
+          <a class="nav-link active" aria-current="page" href="..//">
+              <i class="fa-solid fa-house"></i>
+              Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="../allservices">
+              <i class="fa-solid fa-gears"></i>
+              Book-a-Service
+            </a>
+        </li>
+          <li class="nav-item">
+          <a class="nav-link" href="../about">
+              <i class="fa-solid fa-circle-info"></i>
+              About Us</a>
+        </li>
+          <li class="nav-item">
+          <a class="nav-link" href="../register">
+              <i class="fa-regular fa-registered"></i>
+              Registration</a>
+        </li>
+          <li class="nav-item">
+          <a class="nav-link" href="../faqs">
+              <i class="fa-solid fa-question"></i>
+              FAQs</a>
+        </li>
+          <li class="nav-item">
+          <a class="nav-link" href="../contact">
+              <i class="fa-solid fa-phone"></i>
+              Contact Us</a>
+        </li>
+        {% if not request.session.email %}
+        <li class="nav-item">
+
+          <a class="nav-link" href="../login">
+              <i class="fa-solid fa-circle-user"></i>
+             Log in</a>
+        </li>
+      {% else %}
+          <li class="nav-item">
+          <a class="nav-link" href="../bookinghistory">
+              <i class="fa-solid fa-circle-user"></i>
+              Booking History</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="../userdash">
+              <i class="fa-solid fa-circle-user"></i>
+             My profile</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="../logout">
+            <i class="fa-solid fa-power-off"></i>Log Out</a>
+        </li>
+        {% endif %}
+
+      </ul>
+
+    </div>
+  </div>
+</nav>
+            <!-- end menu -->
+
+        </div>
+        <div class="col-sm-1"></div>
+        {% endif %}
+    </div>
+    <div class="row">
+        <div class="col-sm-12">
+
+  
+
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-12">
+        {% block childpage %}
+    
+{% endblock childpage %}
+</div></div>
+
+<footer class="px-0 mx-0 mt-5">
+  <div class="container-fluid" style="background-color: purple; color: white;">
+    <div class="row py-4">
+      
+      <!-- Logo and Welcome Section (Shrunk) -->
+      <div class="col-sm-4 text-center mt-3">
+        <img style="max-width:50%;" src="../static/images/logo1.png" alt="Logo">
+        <h3>Welcome to your <br />
+          <i><b>CITY <b style="color: lightblue;">SERVICEX</b></b></i> 
+        </h3>
+        <p>Thanks for visiting</p>
+      </div>
+      
+      <!-- Quick Links Section -->
+      <div class="col-sm-4 text-center mt-3">
+        <h4 class="fw-bold">Quick Links</h4>
+        <div class="row">
+          <div class="col-sm-6">
+            <ul style="list-style-type: none; padding: 0;">
+              <li class="my-2"><a href="#" class="footer-link">Our Team</a></li>
+              <li class="my-2"><a href="#" class="footer-link">Linking Policy</a></li>
+              <li class="my-2"><a href="#" class="footer-link">Service Team</a></li>
+              <li class="my-2"><a href="#" class="footer-link">Payment Rules</a></li>
+              <li class="my-2"><a href="#" class="footer-link">Selling Terms</a></li>
+            </ul>
+          </div>
+          <div class="col-sm-6">
+            <ul style="list-style-type: none; padding: 0;">
+              <li class="my-2"><a href="#" class="footer-link">Blog Posts</a></li>
+              <li class="my-2"><a href="#" class="footer-link">Buyer Policy</a></li>
+              <li class="my-2"><a href="#" class="footer-link">Best Deals</a></li>
+              <li class="my-2"><a href="#" class="footer-link">Privacy Notice</a></li>
+              <li class="my-2"><a href="#" class="footer-link">Delivery Notice</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Follow Us Section (Clickable Icons) -->
+      <div class="col-sm-4 text-center mt-3">
+        <h4 class="fw-bold">Follow Us</h4>
+        <div>
+          <a href="https://www.facebook.com/groups/techpilelko/" target="_blank" class="social-link"><i class="fa-brands fa-facebook mx-2 fs-2 text-light"></i></a>
+          <a href="https://www.whatsapp.com" target="_blank" class="social-link"><i class="fa-brands fa-whatsapp mx-2 fs-2 text-light"></i></a>
+          <a href="https://www.twitter.com" target="_blank" class="social-link"><i class="fa-brands fa-twitter mx-2 fs-2 text-light"></i></a>
+          <a href="https://www.instagram.com/tptlko/?hl=en" target="_blank" class="social-link"><i class="fa-brands fa-instagram mx-2 fs-2 text-light"></i></a>
+        </div>
+        <div class="mt-3">
+          <h5>Our Main Address</h5>
+          <p>222610, Indira Nagar Block-12 <br> Lucknow, Uttar Pradesh</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Bottom -->
+    <div class="row">
+      <div class="col-sm-12 text-center py-2">
+        <p>Developed By <strong>LAVKUSH <span style="color: lightblue;">KATIYAR</span></strong></p>
+        <p>All &copy; copyright are reserved to <strong>TechPile Technology Private Limited</strong></p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- FontAwesome for icons -->
+<script src="https://kit.fontawesome.com/a076d05399.js"></script>
+
+<!-- Custom Styles for Hover Effects -->
+<style>
+  /* Link hover effect */
+  .footer-link {
+    color: white;
+    text-decoration: none;
+  }
+  
+  .footer-link:hover {
+    color: red;
+  }
+
+  /* Social media icon hover effect */
+  .social-link i {
+    transition: color 0.3s;
+  }
+
+  .social-link:hover i {
+    color: red;
+  }
+</style>
+
+<script src="{% static 'js/bootstrap.bundle.js' %}"></script>
+</body>
+</html>

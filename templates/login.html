@@ -1,0 +1,148 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block childpage %}
+{% for j in pdata  %}
+<h1>can not print</h1>
+  
+{% endfor %}
+
+<style>
+    /* Card and button styles */
+    .card {
+        background-color: white;
+        border: none;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.15); /* Large shadow */
+        border-radius: 10px;
+        padding: 20px;
+    }
+
+    .bg-mycolor1 {
+        background-color: black;
+        color: white;
+    }
+
+    .bg-mycolor1:active {
+        background-color: black;
+        color: white;
+    }
+
+    .btn-login:hover {
+        background-color: white;
+        color: black;
+        border: 1px solid black;
+    }
+
+    .bg-mycolor3 {
+        background-color: purple;
+    }
+
+    .form-control {
+        border: 1px solid black;
+        padding: 15px;
+        font-size: 1rem;
+    }
+
+    .form-control:focus {
+        border-color: purple;
+        box-shadow: none;
+    }
+
+    .login-container {
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    .login-header {
+        font-size: 2.5rem;
+        color: purple;
+        font-weight: bold;
+        text-align: center;
+    }
+
+    .login-header span {
+        border-bottom: 3px solid purple;
+    }
+
+    .login-form span {
+        font-size: 1.2rem;
+        color: purple;
+    }
+
+    .btn-submit {
+        padding: 12px;
+        font-size: 1.1rem;
+    }
+
+    .register-link {
+        margin-top: 20px;
+        text-align: center;
+        font-size: 1rem;
+    }
+
+    .register-link a {
+        color: purple;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    .register-link a:hover {
+        text-decoration: underline;
+    }
+
+    /* Media queries for responsiveness */
+    @media (max-width: 576px) {
+        .form-control {
+            font-size: 0.9rem;
+            padding: 10px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 10px;
+        }
+    }
+</style>
+
+<div class="container py-5 fs-5">
+    {% for j in pdata  %}
+<h1>can not print</h1>
+  
+{% endfor %}
+    <div class="row justify-content-center">
+        <div class="col-sm-10 col-md-8 col-lg-6">
+            <div class="card shadow-lg">
+                <div class="card-body login-container">
+                    <h2 class="login-header"><span>Login</span></h2>
+                    <form method="post" class="login-form mt-4">
+                        {% csrf_token %}
+                        
+                        <div class="mb-4">
+                            <span class="fs-5"><i class="fa-solid fa-user"></i> Username</span><br>
+                            <input type="text" name="username"
+                                class="form-control shadow-sm rounded-0 fs-5 userinput" placeholder="Enter your username"
+                                required />
+                        </div>
+                        <div class="mb-4">
+                            <span class="fs-5"><i class="fa-solid fa-lock"></i> Password</span><br>
+                            <input type="password" name="userpassword"
+                                class="form-control shadow-sm rounded-0 fs-5 userinput" placeholder="Enter your password"
+                                required />
+                        </div>
+                        
+                        <a href="#" style="text-decoration: none; color:purple;" class="float-end">Forgot password?</a>
+                        <a class="float-start" style="text-decoration: none; color:purple;" href="/register/">Register Now</a>
+                        
+                        <input style="margin-top: 60px;" type="submit" value="Login"
+                            class="form-control shadow-sm btn-login btn-submit bg-mycolor1 rounded-0 text-light w-100 md-5">
+                    </form>
+
+                    <div class="register-link mt-4">
+                        <p>Don't have an account? <a href="/register/">Register here</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

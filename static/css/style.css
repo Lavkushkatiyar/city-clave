@@ -1,0 +1,233 @@
+ 
+@import url("https://fonts.googleapis.com/css?family=Raleway:100,300,400,500,700,900");
+ 
+ 
+
+ 
+* {
+  box-sizing: border-box;
+}
+
+ 
+a {
+  text-decoration: none !important;
+}
+
+body{
+    height: 2000px !important;
+}
+ 
+ 
+html,
+body {
+  background: #fff;
+ font-family: 'Poppins', sans-serif;
+   
+}
+ 
+  .main-nav {
+  box-shadow: 0px 0px 15px rgba(0,0,0,0.1);
+  border-radius: 40px;
+    margin-top: 20px;
+  min-height: 80px;
+  background: white !important;
+      z-index: 100 !important;
+   
+}
+ 
+.main-nav .logo {
+  float: left;
+  margin-top: 18px !important;  
+  transition: all 0.3s ease 0s;
+  margin-left: 18px;
+ 
+    
+}
+
+.main-nav .logo img{
+   width: 200px;
+    height: 50px;
+     
+}
+ 
+
+ .main-nav .nav {
+  float: right;
+  margin-top: 27px;
+  margin-left: 0px;
+  margin-right: 45px; 
+  transition: all 0.3s ease 0s;
+  position: relative;
+  z-index: 999;
+}
+
+ .main-nav .nav li {
+  padding-left: 18px;
+  padding-right: 20px;
+}
+
+ .main-nav .nav li:last-child {
+  padding-right: 0px;
+}
+
+ .main-nav .nav li a {
+  display: block;
+  font-weight: 500;
+  font-size: 16px;
+  color: #333; 
+  transition: all 0.3s ease 0s;
+  height: 40px;
+  line-height: 40px;
+  border: transparent;
+  letter-spacing: 1px;
+      
+}
+
+ .main-nav .nav li a:hover {
+  color: deepskyblue;
+}
+
+ .main-nav .menu-trigger {
+  cursor: pointer;
+  display: block;
+  position: absolute;
+  top: 44px;
+  width: 32px;
+  height: 40px;
+  text-indent: -9999em;
+  z-index: 99;
+  right: 40px;
+  display: none;
+}
+
+ .main-nav .menu-trigger span,
+ .main-nav .menu-trigger span:before,
+ .main-nav .menu-trigger span:after { 
+  transition: all 0.4s;
+  background-color: #3B566E;
+  display: block;
+  position: absolute;
+  width: 30px;
+  height: 2px;
+  left: 0;
+}
+
+ .main-nav .menu-trigger span:before,
+ .main-nav .menu-trigger span:after {  
+  transition: all 0.4s;
+  background-color: #3B566E;
+  display: block;
+  position: absolute;
+  width: 30px;
+  height: 2px;
+  left: 0;
+  width: 75%;
+}
+
+ .main-nav .menu-trigger span:before,
+ .main-nav .menu-trigger span:after {
+  content: "";
+}
+
+ .main-nav .menu-trigger span {
+  top: 16px;
+}
+
+ .main-nav .menu-trigger span:before { 
+  transform-origin: 33% 100%;
+  top: -10px;
+  z-index: 10;
+}
+
+ .main-nav .menu-trigger span:after { 
+  transform-origin: 33% 0;
+  top: 10px;
+}
+
+  .main-nav .menu-trigger.active span,
+  .main-nav .menu-trigger.active span:before,
+  .main-nav .menu-trigger.active span:after {
+  background-color: transparent;
+  width: 100%;
+}
+
+ .main-nav .menu-trigger.active span:before { 
+  transform: translateY(6px) translateX(1px) rotate(45deg);
+  background-color: #3B566E;
+}
+
+ .main-nav .menu-trigger.active span:after { 
+  transform: translateY(-6px) translateX(1px) rotate(-45deg);
+  background-color: #3B566E;
+}
+
+ .header-sticky {
+  min-height: 80px;
+}
+
+ .header-sticky .logo {
+  margin-top: 25px;
+}
+
+ .header-sticky .nav {
+  margin-top: 20px !important;
+}
+
+@media (max-width: 991px) {
+  .header-area {
+    padding: 0px 15px;
+    height: 80px;
+    box-shadow: none;
+    text-align: center;
+  }
+ .container {
+    padding: 0px;
+  }
+  .logo {
+    margin-top: 27px !important;
+    margin-left: 30px;
+  }
+  .header-area .menu-trigger {
+    display: block !important;
+  }
+  .header-area .main-nav {
+    overflow: hidden;
+  }
+  .header-area .main-nav .nav {
+    float: none;
+    width: 100%;
+    margin-top: 80px !important;
+    display: none;   
+    transition: all 0s ease 0s;
+    margin-left: 0px;
+  }
+  .main-nav .nav li:first-child {
+    border-top: 1px solid #eee;
+  }
+   .main-nav .nav li {
+    width: 100%;
+    background: #fff;
+    border-bottom: 1px solid #eee;
+    padding-left: 0px !important;
+    padding-right: 0px !important;
+  }
+  .main-nav .nav li a {
+    height: 50px !important;
+    line-height: 50px !important;
+    padding: 0px !important;
+    border: none !important;
+    background: #fff !important;
+    color: #3B566E !important;
+  }
+  .header-area .main-nav .nav li a:hover {
+    background: #eee !important;
+  }
+}
+
+@media (min-width: 992px) {
+  .header-area .main-nav .nav {
+    display: flex !important;
+  }
+}
+
+  

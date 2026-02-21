@@ -1,0 +1,187 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block childpage %}
+<style>
+  /* Responsive and interactive styles */
+  a:hover {
+      color: red;
+  }
+
+  .btn:hover, .btn:focus, .btn:active {
+      background-color: red;
+      color: white;
+      outline: none;
+  }
+
+  /* Ensure the images scale down on smaller screens */
+  img {
+      max-width: 100%;
+      height: auto;
+  }
+
+  /* Reduce padding/margins on smaller screens */
+  @media (max-width: 768px) {
+      h1, h2 {
+          font-size: 1.5rem;
+      }
+
+      p {
+          font-size: 0.9rem;
+      }
+
+      .btn {
+          padding: 0.5rem 1rem;
+      }
+
+      .ico {
+          font-size: 3rem; /* Increased icon size */
+      }
+
+      .row {
+          margin-bottom: 2rem;
+      }
+
+      .col-sm-6 {
+          margin-bottom: 20px;
+      }
+  }
+
+  .ico {
+      transition: transform 0.3s;
+      background-color: purple; /* Background color for icons */
+      color: white;
+      border-radius: 50%;
+      padding: 20px; /* Space around icons */
+  }
+
+  .ico:hover {
+      transform: scale(1.1);
+      background-color: red;
+
+  }
+
+  .achievement-container {
+      background-color: white; /* Background for the card */
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3); /* Increased shadow */
+      margin-top: 30px; /* Space above card */
+  }
+
+  .achievement-container h1 {
+      color: black; /* Ensured text color is black for contrast */
+  }
+
+  .about-heading {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 20px;
+  }
+
+  .about-heading::after {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 5px;
+      background: linear-gradient(90deg, transparent, purple, transparent);
+      bottom: -10px; /* Position of the zigzag line */
+      left: 0;
+  }
+
+</style>
+
+<div class="container">
+    <div class="row my-5">
+        <div class="col-sm-12 text-center">
+            <h1 class="about-heading"><b>ABOUT</b> <b class="txt-color1">US</b></h1>
+        </div>
+    </div>
+    
+    <div class="row my-5">
+        <div class="col-sm-6">
+            <img src="{% static 'images/p6.jpg' %}" class="img-fluid" alt="Mechanic Image" style="height: 500px; width: 800px;">
+        </div>
+        <div class="col-sm-6 px-3">
+            <h2>ALL About <b style="color: purple;">CITYSERVICEx</b></h2>
+            <p style="font-weight: bold;">
+                CITYSERVICEx is your go-to solution for seamless and reliable home services. Our platform connects you with top-notch professionals for urgent repairs, routine maintenance, beauty treatments, and thorough cleaning.
+                <br><br>
+                We meticulously vet and train our service providers, ensuring exceptional quality and reliability. With our user-friendly app and website, booking services is a breeze—just select a time that fits your schedule.
+                <br><br>
+                We pride ourselves on transparency, with clear pricing and no hidden fees. Our customer review system helps you make informed decisions when choosing a professional.
+                <br><br>
+                Experience the convenience and peace of mind that comes with CityClave—where quality service meets effortless accessibility.
+            </p>
+            <a class="btn bg-mycolor1 txt-color2" href="#">Know More</a>
+        </div>
+    </div>
+
+    <div class="row my-5">
+        <div class="col-sm-6 px-3">
+            <h1 class="my-3"><b>Our</b> <b class="txt-color1">Vision</b></h1>
+            <p style="font-weight: bold;">
+                At CityClave, our vision is to redefine urban living through convenience, quality, and community. We believe every city dweller deserves access to reliable services that enhance their everyday life.
+                <br><br>
+                <b>Key Elements of Our Vision:</b>
+                <br>
+                - Empowerment through Convenience: Access essential services effortlessly.
+                <br><br>
+                - Quality and Trust: Setting the highest standards in service delivery.
+                <br><br>
+                - Community-Centric Approach: Supporting local businesses and skilled professionals.
+                <br><br>
+                - Sustainability and Innovation: Implementing eco-friendly practices.
+                <br><br>
+                - Enhancing Quality of Life: Accessible services for diverse needs.
+                <br><br>
+                Join Us on Our Journey: Whether you're a customer or a professional, together we can build a better urban future.
+            </p>
+            <a class="btn bg-mycolor1 txt-color2" href="#">Know More</a>
+        </div>
+        <div class="col-sm-6">
+            <img src="{% static 'images/p5.jpg' %}" class="img-fluid" alt="Mechanic Image" style="height: 500px; width: 800px;">
+        </div>
+    </div>
+
+    <div class="row text-center py-5">
+        <div class="col-sm-6 mx-auto">
+            <div class="fs-3"><b style="font-size: 3rem;">Our</b> <b class="txt-color1" style="font-size: 3rem;">Achievements</b></div>
+        </div>
+    </div>
+
+    <div class="achievement-container">
+        <div class="row mb-3">
+            <div class="col-sm-3 mb-4 text-center">
+                <div>
+                    <i class="fa-solid fa-trophy ico p-3"></i>
+                    <h1>1000+</h1>
+                    <span style="font-weight: bold;">Successful Services Delivered</span>
+                </div>
+            </div>
+            <div class="col-sm-3 mb-4 text-center">
+                <div>
+                    <i class="fa-solid fa-book ico p-3"></i>
+                    <h1>5000+</h1>
+                    <span style="font-weight: bold;">Services Registered</span>
+                </div>
+            </div>
+            <div class="col-sm-3 mb-4 text-center">
+                <div>
+                    <i class="fa-solid fa-person ico p-3"></i>
+                    <h1>500+</h1>
+                    <span style="font-weight: bold;">Happy Customers</span>
+                </div>
+            </div>
+            <div class="col-sm-3 mb-4 text-center">
+                <div>
+                    <i class="fa-solid fa-star ico p-3"></i>
+                    <h1>2000+</h1>
+                    <span style="font-weight: bold;">5-Star Ratings</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock childpage %}

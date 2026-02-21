@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+
+{% block childpage %}
+<style>
+    .shadow {
+        box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+    }
+    
+    textarea {
+        resize: none; /* Prevent resizing of textarea */
+        height: 100px; /* Set a default height */
+    }
+    
+</style>
+
+{% for i in obj %}
+  
+  
+<div class="row">
+  <h2 class="text-center py-5">
+    <span style="border-bottom: 3px solid #FABC3F;">Book your<span style="color: #FABC3F;"> Services</span></span>
+  </h2>
+  
+  <div class="col-sm-3"></div>
+
+  <!-- Designing of booking form starts -->
+  <div class="col-sm-6 shadow p-3 mb-5">
+    <form method="POST">
+      {% csrf_token %}
+      
+      <div class="mb-3">
+        <label class="form-label">Service Provider Name</label>
+        <input type="text" class="form-control" id="provider" value="{{i.provider_name}}"  name="service_id"  readonly> 
+      </div>
+
+      <div class="row">
+        <div class="col-sm-6 mb-3">
+          <label class="form-label">Appointment Date</label>
+          <input type="date" class="form-control" id="appointment" name="date" required> 
+        </div>
+
+        <div class="col-sm-6 mb-3">
+          <label class="form-label">Time:</label>
+          <input type="time" class="form-control" id="time" name="time" required>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Describe which service you want:</label>
+        <textarea class="form-control"  name="details" required></textarea>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Your full address with landmark:</label>
+        <textarea class="form-control" name="address" required></textarea>
+      </div>
+
+      <div class="row mb-3">
+        <div class="col-sm-6">
+          <label class="form-label">City:</label>
+          <input type="text" class="form-control" id="city" value="{{i.provider_city}}" name="city" required readonly>
+        </div>
+        <div class="col-sm-6">
+          <label class="form-label">Pincode:</label>
+          <input type="number" class="form-control" id="pincode" value="{{i.provider_pincode}}" name="pincode" required readonly >
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Price Range:</label>
+        <input type="number" class="form-control"  value="{{i.discount_price}}" id="range" name="price" required readonly>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">date:</label>
+        <input type="date" class="form-control" id="range" name="date" required>
+      </div>
+
+      <div class="mb-3">
+        <input type="submit" class="form-control bg-mycolor3 mt-3" id="submit">
+      </div>
+      
+    </form>
+  </div>
+
+  <div class="col-sm-3"></div>
+</div>
+{% endfor %}
+
+{% endblock childpage %}

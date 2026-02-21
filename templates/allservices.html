@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block childpage %}
+<div class="container mt-4">
+    <!-- Page Title -->
+    <div class="text-center">
+        <p class="fs-3 pt-3">
+            <i class="fa-solid fa-book"></i> Book your 
+            <b class="txt-color1" style="border-bottom: 2px solid #FABC3F">Required Services</b>
+        </p>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="row">
+        <div class="col-sm-6 mx-auto my-3">
+            <form class="input-group">
+                <input type="text" class="form-control" style="height: 55px;" name="search" placeholder="Search service provider" />
+                <button type="submit" class="btn bg-mycolor1 txt-color2">Search Now</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Content: Categories & Services -->
+    <div class="row">
+        <!-- Categories (Left Column) -->
+        <div class="col-sm-3">
+            <ul class="list-group shadow-sm">
+                <li class="list-group-item bg-mycolor3 text-light">Our Featured Categories</li>
+                {% for i in cdata %}
+                    <li class="list-group-item">
+                        <img src="../{{ i.categroy_image }}" alt="" width="50px" height="50px" class="rounded-circle border-dark p-2">
+                        <a href="/allservices?cid={{ i.id }}" class="text-dark text-decoration-none">{{ i.categroy_name }}</a>
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <!-- Services (Right Column) -->
+        <div class="col-sm-9">
+            <div class="row">
+                {% for x in service_data %}
+                    <div class="col-md-4 mb-4">
+                        <div class="card service-card border-0 shadow-lg h-100">
+                            <!-- Discount Badge -->
+                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-mycolor3">
+                                &#8377;{{ x.discount_price }}
+                            </span>
+
+                            <!-- Service Image -->
+                            <img class="card-img-top imgzoom" src="../{{x.service_image }}" alt="Service Image">
+
+                            <!-- Service Info -->
+                            <div class="card-body">
+                                <h6 class="card-title">
+                                    <b>{{x.provider_name}}</b>
+                                    <img src="../{{ x.provider_picture }}" alt="" height="50px" class="rounded-circle float-end">
+                                </h6>
+                                <h6 class="card-subtitle text-secondary my-2">
+                                    <i class="fa-solid fa-location-dot"></i> {{ x.provider_city }}, {{ x.provider_address }}
+                                </h6>
+                                <div class="card-text text-warning">
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <b class="text-dark float-end">&#8377;{{ x.provider_avgcharge }}</b>
+                                </div>
+
+                                <!-- Action Buttons -->
+                                <div class="mt-4">
+                                    <a href="/bookservice?msg={{ x.id }}" class="btn btn-purple">Book Services</a>
+                                    <a href="/bookservice?msg={{ x.id }}" class="btn btn-outline-purple ms-2">Know More</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

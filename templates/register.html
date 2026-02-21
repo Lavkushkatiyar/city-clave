@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block childpage %}
+<style>
+  .input-group{
+    width: 350px;
+
+  }
+</style>
+
+    <div class="row heading text-center m-5">
+
+        
+          <div class="fs-5"><b style="font-size: 2rem;">Costumer</b> <b style="font-size: 2rem;" class="txt-color1">Registertion</b><br>
+            <span style="font-size: 20px; color: black; border-bottom: 1px solid purple; font-weight: bold;">Costumer can Register Here</span>
+          </div>
+      </div>
+
+      <div class="row">
+        <div class="col-sm-1"></div>
+        <div class="col-sm-10 shadow-lg p-3 mb-5 bg-body-tertiary rounded ">
+            <form method="post" autocomplete="off" enctype="multipart/form-data">
+              {% csrf_token %}
+            <div class="row m-4">
+                <div class="col-sm-6"><div class="input-group flex-nowrap">
+
+                    <span class="input-group-text" id="addon-wrapping"><i class="fa-solid fa-user"></i></span>
+                    <input name="username" type="text" class="form-control" placeholder="Enter Username" aria-label="Username" aria-describedby="addon-wrapping" required>
+                  </div>
+                </div>
+                  <div class="col-sm-6"><div class="input-group flex-nowrap">
+                    <span class="input-group-text" id="addon-wrapping"><i class="fa-solid fa-envelope"></i></span>
+                    <input name="useremail" type="email" class="form-control" placeholder="Enter Email" aria-label="Username" aria-describedby="addon-wrapping" required>
+                  </div>
+              
+                  </div>
+            </div>
+            <div class="row  m-4">
+                <div class="col-sm-6"><div class="input-group flex-nowrap">
+
+                    <span class="input-group-text" id="addon-wrapping"><i class="fa-solid fa-phone"></i></span>
+                    <input name="usernumber" type="number" class="form-control" placeholder="Mobile" aria-label="Username" aria-describedby="addon-wrapping">
+                  </div>
+                </div>
+                  <div class="col-sm-6"><div class="input-group flex-nowrap">
+                    <span class="input-group-text" id="addon-wrapping"><i class="fa-solid fa-location"></i></span>
+                    <input name="userpincode" type="number" class="form-control" placeholder="Pincode" aria-label="Username" aria-describedby="addon-wrapping">
+                  </div>
+              
+                  </div>
+            </div>
+            <div class="row  m-4">
+                <div class="col-sm-6"><div class="input-group flex-nowrap">
+
+                    <span class="input-group-text" id="addon-wrapping"><i class="fa-solid fa-city"></i></span>
+                    <input name="usercity" type="text" class="form-control" placeholder="city" aria-label="Username" aria-describedby="addon-wrapping" required>
+                  </div>
+                </div>
+                  <div class="col-sm-6"><div class="input-group flex-nowrap">
+                    <span class="input-group-text" id="addon-wrapping"><i class="fa-solid fa-location-dot"></i></span>
+                    <input name="useraddress" type="text" class="form-control" placeholder="address" aria-label="Username" aria-describedby="addon-wrapping"  required>
+                  </div>
+              
+                  </div>
+            </div>
+            <div class="row m-4">
+                <div class="col-sm-6"><div class="input-group flex-nowrap">
+
+                    <span class="input-group-text" id="addon-wrapping"><i class="fa-solid fa-lock"></i></span>
+                    <input name="userpassword" type="password" class="form-control" placeholder="password" aria-label="Username" aria-describedby="addon-wrapping" required>
+                  </div>
+                </div>
+                  <div class="col-sm-6"><div class="input-group flex-nowrap">
+                    <span class="input-group-text" id="addon-wrapping"><i class="fa-solid fa-image"></i></span>
+                    <label for="profilePic">Put your profile picture here:</label><br>
+
+                    <input name="userpicture" type="file" class="form-control" placeholder="picture" aria-label="Username" aria-describedby="addon-wrapping"  required>
+                  </div>
+              
+                  </div>
+            </div>
+            <div class="row m-4 text-center mt-5">
+          
+                  <div class="col-sm-12 text-center"><div style="margin-left: 35%;" class="input-group flex-nowrap">
+                    <div style="width: 250px;"> <input type="submit" class=" float-end form-control bg-mycolor1 txt-color2" value="Register-now" required> </div>
+                  </div>
+            </div>
+            </form>
+
+
+            </div>
+        </div>
+        <div class="col-sm-1"></div>
+      </div>
+ 
+
+</div>
+
+{% endblock childpage %}

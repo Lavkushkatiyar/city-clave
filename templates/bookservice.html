@@ -1,0 +1,192 @@
+{% extends 'base.html' %} 
+{% load static %}
+
+{% block childpage %}
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+    }
+    
+    .card {
+        border-radius: 10px;
+    }
+    
+    .service-title {
+        font-size: 18px;
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+    
+    .rating {
+        color: #673ab7;
+    }
+    
+    .star {
+        color: #673ab7;
+        font-size: 14px;
+    }
+    
+    .price .current-price {
+        font-size: 18px;
+        font-weight: bold;
+        color: #333;
+    }
+    
+    .price .original-price {
+        text-decoration: line-through;
+        margin-left: 8px;
+    }
+    
+    .time {
+        color: #666;
+    }
+    
+    .features {
+        font-size: 14px;
+    }
+    
+    .view-details {
+        color: #673ab7;
+        font-size: 14px;
+        text-decoration: none;
+    }
+    
+    .view-details:hover {
+        text-decoration: underline;
+    }
+    
+    .image-badge {
+        position: relative;
+    }
+    
+    .image-badge img {
+        border-radius: 5px;
+    }
+    
+    .image-badge .badge {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        font-size: 12px;
+    }
+    
+    .btn-outline-primary {
+        padding: 10px 15px;
+        font-size: 14px;
+    }
+</style>
+    
+<div class="container">
+    {% for i in sid %}  
+        <div class="row">
+            <div class="col-sm-8">
+                <div class="row heading pt-4">
+                    <div class="fs-2"><b>{{i.service_name}}</b></div>
+                    <p class="m-0"><i class="fa-solid fa-location text-danger"></i> {{i.provider_city}} <i class="fa-solid fa-star text-warning"></i><i class="fa-solid fa-star text-warning"></i><i class="fa-solid fa-star text-warning"></i><i class="fa-solid fa-star text-warning"></i><i class="fa-solid fa-star text-warning"></i></p>
+                    <div><a style="width: 100px; margin-top: 10px;" href="#" class="btn bg-mycolor1 p-1 txt-color2">Click Me</a><i class="fa-solid fa-heart fs-2 mx-1"></i></div>
+                </div>
+            </div>
+
+            <div class="col-sm-4">
+                <div class="card mt-5 text-center border-0 shadow-lg">
+                    <h3 class="mt-3">&#8377; {{i.provider_avgcharge}}</h3> 
+                    <a href="/booknow/?seid={{i.id}}" class="btn bg-mycolor1 txt-color2">Book Service</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-sm-8">
+                <img height="600px" width="800px" src="../{{i.service_image}}" class="img-fluid mt-3" alt="Service Image">
+            </div>
+            <div class="col-sm-4">
+                <div class="card mt-4 border-0 shadow-lg">
+                    <h4 class="mt-2 mx-2">Service Providers</h4>
+                    <div class="row">
+                        <div class="col-2">
+                            <img height="60px" width="60px" style="border-radius: 50%;" src="{% static 'images/image.png' %}" alt="">
+                        </div>
+                        <div class="col-9">
+                            <ul style="list-style: none; font-size: 20px;">
+                                <li><b>Provider's Name</b></li>
+                                <li>{{i.provider_name}}</li>
+                              
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="card mt-3 pt-2 shadow-lg">
+                        <h5 class="ps-2">Service Availability</h5>
+                        <ul>
+                            <li>Monday <span class="float-end pe-2">10:00 AM - 02:00 PM</span></li>
+                            <li>Tuesday <span class="float-end pe-2">11:00 AM - 01:00 PM</span></li>
+                            <li>Wednesday <span class="float-end pe-2">09:00 AM - 01:00 PM</span></li>
+                            <li>Thursday <span class="float-end pe-2">11:00 AM - 03:00 PM</span></li>
+                            <li>Friday <span class="float-end pe-2">11:00 AM - 04:00 PM</span></li>
+                            <li>Saturday <span class="float-end pe-2">09:00 AM - 12:00 PM</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="row heading pt-4">
+                    <div class="fs-2"><b>Service Details</b></div>
+                    <div class="col-sm-6">{{i.provider_details}}</div>
+                </div>
+            </div>
+        </div>
+    {% endfor %}
+</div>
+
+<div class="row text-center">
+    <div class="row heading pt-4 text-center">
+        <div class="fs-2"><b>Related Services</b></div>
+    </div>
+    
+    <div class="container mt-5 p-5">
+        <div class="row">
+            {% for i in relservice %}
+                <div class="col-sm-4 mb-4">
+                    <div class="card p-3 shadow-sm h-100">
+                        <div class="row">
+                            <!-- Text Content Section -->
+                            <div class="col-md-8">
+                                <h5 class="service-title">{{i.s_title}}</h5>
+                                <div class="rating d-flex align-items-center mb-2">
+                                    <span class="star me-1">★</span>
+                                    <span>4.85 (77K reviews)</span>
+                                </div>
+                                <div class="price mb-2">
+                                    <span class="current-price">{{i.s_provider}}</span>
+                                    <span style="font-size: 15px;">{{i.s_cost}}</span><br>
+                                    <span class="time ms-2">•{{i.s_avgtime}}</span>
+                                </div>
+                                <ul class="features list-unstyled mb-2">
+                                    {{i.s_description}}
+                                </ul>
+                                <a href="#" class="view-details">View details</a>
+                            </div>
+                            <!-- Image and Button Section -->
+                            <div class="col-md-4 text-end">
+                                <div class="image-badge">
+                                    <img src="../{{i.s_pic}}" alt="Service Image" class="img-fluid">
+                                    <span class="badge bg-dark">Anti-rust</span>
+                                </div>
+                                <button class="btn btn-outline-primary mt-3">Add</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% if forloop.counter|divisibleby:3 %}
+                    </div><div class="row">
+                {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+    
+</div>
+
+{% endblock childpage %}

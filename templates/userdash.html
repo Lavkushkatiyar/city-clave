@@ -1,0 +1,113 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block childpage %}
+
+<div style="min-height: 500px;" class="container">
+  <div class="row">
+    <div class="col-12 col-md-2"></div> <!-- Adjust columns for smaller screens -->
+    <div class="col-12 col-md-9">
+
+      <div class="row mt-3 shadow-lg p-3 mb-5 bg-body-tertiary rounded">
+        <div class="row text-center"> <!-- Center text for mobile -->
+          <div class="col-12 col-md-6 mx-auto">
+            <div class="fs-3"><b>User</b> <b class="txt-color1">Profile</b></div>
+          </div>
+        </div>
+
+        {% for i in userinfo %}
+        <div class="col-12 col-md-4 ps-2 pt-5 text-center"> <!-- Center image and text for mobile -->
+          <!-- Image with shadow -->
+          <div class="row mt-5">
+            <img class="shadow-lg img-fluid rounded-circle" style="max-width: 200px;" src="../{{ i.reg_picture }}" alt="Profile Image">
+          </div>
+          <!-- Text section with proper spacing and alignment -->
+          <div class="row mt-4">
+            <div class="col d-flex">
+                <span class="fw-bold me-2">Name:</span>
+                <span>{{ i.reg_name }}</span>
+            </div>
+          </div>
+          
+          <div class="row mt-4">
+              <div class="col d-flex">
+                  <span class="fw-bold me-2">Email:</span>
+                  <span>{{ i.reg_email }}</span>
+              </div>
+          </div>
+          
+          <div class="row mt-4">
+              <a href="/logout" class="btn btn-danger w-100">Logout</a>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6 p-5">
+          <!-- Form content -->
+          <form method="post" enctype="multipart/form-data" id="profileForm" onsubmit="return checkChanges();">
+            {% csrf_token %}
+            <p class="fw-bold">Name</p>
+            <div class="input-group mb-3">
+                <span class="input-group-text"><i class="fa-solid fa-user"></i></span>
+                <input type="text" class="form-control" name="reg_name" value="{{i.reg_name}}" data-original-value="{{i.reg_name}}" required>
+            </div>
+            <p class="fw-bold">Email</p>
+            <div class="input-group mb-3">
+                <span class="input-group-text"><i class="fa-solid fa-envelope"></i></span>
+                <input type="text" class="form-control" name="reg_email" readonly value="{{i.reg_email}}" required>
+            </div>
+            <p class="fw-bold">Phone number</p>
+            <div class="input-group mb-3">
+                <span class="input-group-text"><i class="fa-solid fa-phone"></i></span>
+                <input type="text" class="form-control" name="reg_mobile" value="{{i.reg_mobile}}" data-original-value="{{i.reg_mobile}}">
+            </div>
+            <p class="fw-bold">City</p>
+            <div class="input-group mb-3">
+                <span class="input-group-text"><i class="fa-solid fa-city"></i></span>
+                <input type="text" class="form-control" name="reg_city" value="{{i.reg_city}}" data-original-value="{{i.reg_city}}">
+            </div>
+            <p class="fw-bold">Pincode</p>
+            <div class="input-group mb-3">
+                <span class="input-group-text"><i class="fa-solid fa-location"></i></span>
+                <input type="text" class="form-control" name="reg_pincode" value="{{i.reg_pincode}}" data-original-value="{{i.reg_pincode}}">
+            </div>
+            <p class="fw-bold">Address</p>
+            <div class="input-group mb-3">
+                <span class="input-group-text"><i class="fa-solid fa-city"></i></span>
+                <input type="text" class="form-control" name="reg_adress" value="{{i.reg_adress}}"  data-original-value="{{i.reg_adress}}" required>
+            </div>
+            <!-- Profile Picture -->
+            <p class="fw-bold">Profile Picture</p>
+            <div class="input-group mb-3">
+                <input type="file" class="form-control" name="userpicture">
+            </div>
+            <div class="row mt-4">
+                <input type="submit" style="width: 4em;" class="btn bg-mycolor1 txt-color2 w-100" value="Update Profile">
+            </div>
+          </form>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal for unchanged details -->
+<div class="modal fade" id="noChangesModal" tabindex="-1" aria-labelledby="noChangesModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="noChangesModalLabel">No Changes Made</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        You have not made any changes to your profile. Please update your details before submitting.
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+{% endblock %}
