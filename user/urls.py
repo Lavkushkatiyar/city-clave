@@ -3,16 +3,11 @@ from . import views
 
 urlpatterns=[
     path('',views.home),
-
     path('about/',views.about),
     path('contact/',views.contact),
-
     path('faqs/',views.faqs),
-
     path('register/',views.register),
-
     path('bookservice/',views.bookservice),
-    
     path('login/',views.login),
     path('logout/',views.logout),
     path('userdash/',views.userdash),

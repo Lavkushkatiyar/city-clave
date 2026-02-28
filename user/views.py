@@ -4,7 +4,7 @@ from django.http import HttpResponse
 from django.db.models import Q
 from datetime import datetime
 
-# Create your views here.
+
 def home(request):
     data = categroy.objects.all().order_by('-id')
     x = service_provider.objects.all().order_by('-id')
@@ -144,7 +144,7 @@ def booknow(request):
     email = request.session.get('email')
     if email is not None:
            if request.method == "POST":
-            # Get data from the form
+
             service_id = request.POST.get('service_id')
             date = request.POST.get('date')
             time = request.POST.get('time')
@@ -159,7 +159,3 @@ def booknow(request):
     else:
          return HttpResponse( "<script>alert('You are not logged in'); location.href='/login/';</script>")
     return render(request,'booknow.html',{'obj':obj})
-
-    # else:
-    #     return HttpResponse( "<script>alert('You are not logged in'); location.href='/login/';</script>")    
-    # return HttpResponse( "<script>alert('You are not logged in'); location.href='/login/';</script>")    
